@@ -2,11 +2,23 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: springboot-app
+
 spec:
   replicas: 1
+
+  selector:
+    matchLabels:
+      app: springboot-app   # MUST MATCH BELOW
+
   template:
+    metadata:
+      labels:
+        app: springboot-app   # MUST MATCH ABOVE
+
     spec:
       containers:
       - name: app
         image: springboot-app
         imagePullPolicy: Never
+        ports:
+        - containerPort: 8080
